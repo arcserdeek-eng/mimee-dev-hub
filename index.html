@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MIMEE DEV HUB - Developer Resource Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8f9fb 0%, #f0f4f8 100%);
+            color: #1a202c;
+        }
+
+        .header-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #0066cc 0%, #0052a3 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border-left: 4px solid #0066cc;
+            animation: slideIn 0.5s ease-out backwards;
+        }
+
+        .category-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 102, 204, 0.15);
+        }
+
+        .category-card h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #0066cc;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .resource-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .resource-item {
+            background: #f8f9fb;
+            padding: 14px 16px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border-left: 3px solid transparent;
+        }
+
+        .resource-item:hover {
+            background: #eef2f9;
+            border-left-color: #0066cc;
+            transform: translateX(4px);
+        }
+
+        .resource-item-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: #1a202c;
+            margin-bottom: 4px;
+        }
+
+        .resource-item-desc {
+            font-size: 0.85rem;
+            color: #64748b;
+            line-height: 1.4;
+        }
+
+        .resource-item a {
+            color: #0066cc;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .resource-item a:hover {
+            text-decoration: underline;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .category-card:nth-child(1) { animation-delay: 0.1s; }
+        .category-card:nth-child(2) { animation-delay: 0.2s; }
+        .category-card:nth-child(3) { animation-delay: 0.3s; }
+        .category-card:nth-child(4) { animation-delay: 0.4s; }
+        .category-card:nth-child(5) { animation-delay: 0.5s; }
+        .category-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #0066cc;
+            box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+        }
+
+        .badge {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .header-subtitle {
+            color: #64748b;
+            font-size: 1.1rem;
+            margin-top: 8px;
+        }
+
+        .filter-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 24px;
+        }
+
+        .filter-tag {
+            padding: 6px 14px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #64748b;
+        }
+
+        .filter-tag:hover,
+        .filter-tag.active {
+            border-color: #0066cc;
+            color: #0066cc;
+            background: #f0f7ff;
+        }
+    </style>
+</head>
+<body>
+    <div class="min-h-screen py-12 px-4 sm:px-6 lg:px-8">
+        <!-- Header -->
+        <div class="max-w-7xl mx-auto mb-12">
+            <h1 class="header-title">MIMEE DEV HUB</h1>
+            <p class="header-subtitle">A curated collection of essential tools every developer should know</p>
+        </div>
+
+        <!-- Search & Filter -->
+        <div class="max-w-7xl mx-auto mb-8">
+            <input 
+                type="text" 
+                class="search-input" 
+                id="searchInput" 
+                placeholder="Search tools and resources..."
+            >
+        </div>
+
+        <!-- Filter Tags -->
+        <div class="max-w-7xl mx-auto mb-8">
+            <div class="filter-tags">
+                <button class="filter-tag active" data-filter="all">All Categories</button>
+                <button class="filter-tag" data-filter="frontend">Frontend</button>
+                <button class="filter-tag" data-filter="backend">Backend</button>
+                <button class="filter-tag" data-filter="devops">DevOps</button>
+                <button class="filter-tag" data-filter="productivity">Productivity</button>
+            </div>
+        </div>
+
+        <!-- Resources Grid -->
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="resourcesGrid">
+            <!-- Frontend Tools -->
+            <div class="category-card" data-category="frontend">
+                <h2>🎨 Frontend Development</h2>
+                <div class="resource-list">
+                    <div class="resource-item">
+                        <div class="resource-item-title">React</div>
+                        <div class="resource-item-desc">Declarative JavaScript library for building UIs with component architecture and state management.</div>
+                        <span class="badge">JavaScript</span>
+                    </div>
+                    <div class="resource-item">
+                        <div class="resource-item-title">Vue.js</div>
+                        <div class="resource-item-desc">Progressive framework for building user interfaces with reactive data binding and composable components.</div>
+                        <span class="badge">JavaScript</span>
+                    </div>
+                    <div class="resource-item">
+                        <div class="resource-item-title">Tailwind CSS</div>
+                        <div class="resource-item-desc">Utility-first CSS framework for rapidly building modern, responsive designs without leaving HTML.</div>
+                        <span class="badge">CSS</span>
+                    </div>
+                    <div class="resource-item">
+                        <div class="resource-item-title">Vite</div>
+                        <div class="resource-item-desc">Next-generation frontend tooling providing lightning-fast HMR and optimized build output.</div>
+                        <span class="badge">Tooling</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Backend Tools -->
+            <div class="category-card" data-category="backend">
+                <h2>⚙️ Backend Development</h2>
+                <div class="resource-list">
+                    <div class="resource-item">
+                        <div class="resource-item-title">Node.js</div>
+                        <div class="resource-item-desc">JavaScript runtime for building fast, scalable server-side applications with event-driven architecture.</div>
+                        <span class="badge">Runtime</span>
+                    </div>
+                    <div class="resource-item">
+                        <div class="resource-item-title">Express.js</div>
+                        <div class="resource-item-desc">Minimal and flexible web framework for Node.js with powerful routing and middleware system.</div>
+                        <span class="badge">Framework</span>
+                    </div>
+                    <div class="resource-item">
+                        <div class="resource-item-title">PostgreSQL</div>
+                        <div class="resource-item-desc">Advanced open-source relational database with powerful features and excellent data integrity.</div>
+                        <span class="badge">Database</span>
+                    </div>
+                    <div class="resource-item">
+                        <div class="resource-item-title">GraphQL</div>
+                        <div class="resource-item-desc">Query language for APIs enabling clients to request exactly the data they need efficiently.</div>
+                        <span class="badge">API</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DevOps & Infrastructure -->
+            <div class="category-card" data-category="devops">
+                <h2>🚀 DevOps & Infrastructure</h2>
+                <div class="resource-list">
+                    <div class="resource-item">
+                        <div class="resource-item-title">Docker</div>
+                        <div class="resource-item-desc">Containerization platform for packaging applications with dependencies for consistent deployment.</div>
+                        <span class="badge">Containers</span>
+                    </div>
+                    <div class="resource-item">
+                        <div class="resource-item-title">Kubernetes</div>
+                        <div class="resource-item-desc">Container orchestration system for automating deployment, scaling, and management of containerized apps.</div>
+                        <span class="badge">Orchestration</span>
+                    </div>
+                    <div class="resource-item">
+                        <div class="resource-item-title">GitHub Actions</div>
+                        <div class="resource-item-desc">CI/CD workflow automation directly integrated with GitHub repositories for testing and deployment.</div>
+                        <span class="badge">CI/CD</span>
+                    </div>
+                    <div class="resource-item">
+                        <div class="resource-item-title">Terraform</div>
+                        <div class="resource-item-desc">Infrastructure as Code tool for provisioning and managing cloud resources declaratively.</div>
+                        <span class="badge">IaC</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testing & Quality -->
+            <div class="category-card" data-category="testing">
+                <h2>✅ Testing & Quality Assurance</h2>
+                <div class="resource-list">
+                    <div class="resource-item">
+                        <div class="resource-item-title">Jest</div>
+                        <div class="resource-item-desc">Zero-config JavaScript testing framework with snapshot testing and excellent error messages.</div>
+                        <span class="badge">Testing</span>
+                    </div>
+                    <div class="resource-item">
+                        <div class="resource-item-title">Cypress</div>
+                        <div class="resource-item-desc">End-to-end testing framework for modern web applications with developer-friendly debugging.</div>
+                        <span class="badge">E2E Testing</span>
+                    </div>
+                    <div class="resource-item">
+                        <div class="resource-item-title">ESLint</div>
+                        <div class="resource-item-desc">Static analysis tool for identifying and fixing problematic patterns in JavaScript code.</div>
+                        <span class="badge">Linting</span>
+                    </div>
+                    <div class="resource-item">
+                        <div class="resource-item-title">Prettier</div>
+                        <div class="resource-item-desc">Opinionated code formatter ensuring consistent style across your entire codebase automatically.</div>
+                        <span class="badge">Formatting</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Version Control & Collaboration -->
+            <div class="category-card" data-category="collaboration">
+                <h2>🔗 Version Control & Collaboration</h2>
+                <div class="resource-list">
+                    <div class="resource-item">
+                        <div class="resource-item-title">Git</div>
+                        <div class="resource-item-desc">Distributed version control system for tracking code changes and enabling team collaboration.</div>
+                        <span class="badge">Version Control</span>
+                    </div>
+                    <div class="resource-item">
+                        <div class="resource-item-title">GitHub</div>
+                        <div class="resource-item-desc">Web-based platform for hosting Git repositories with social features and project management tools.</div>
+                        <span class="badge">Platform</span>
+                    </div>
+                    <div class="resource-item">
+                        <div class="resource-item-title">GitLab</div>
+                        <div class="resource-item-desc">DevOps platform with built-in CI/CD, security scanning, and collaborative development features.</div>
+                        <span class="badge">Platform</span>
+                    </div>
+                    <div class="resource-item">
+                        <div class="resource-item-title">Conventional Commits</div>
+                        <div class="resource-item-desc">Specification for adding human and machine-readable meaning to commit messages in Git.</div>
+                        <span class="badge">Best Practice</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Productivity & Developer Experience -->
+            <div class="category-card" data-category="productivity">
+                <h2>⚡ Productivity & Developer Experience</h2>
+                <div class="resource-list">
+                    <div class="resource-item">
+                        <div class="resource-item-title">VS Code</div>
+                        <div class="resource-item-desc">Lightweight, powerful code editor with extensive extensions ecosystem and Git integration.</div>
+                        <span class="badge">Editor</span>
+                    </div>
+                    <div class="resource-item">
+                        <div class="resource-item-title">Postman</div>
+                        <div class="resource-item-desc">API development and testing platform with request building, testing, and collaboration features.</div>
+                        <span class="badge">API Tool</span>
+                    </div>
+                    <div class="resource-item">
+                        <div class="resource-item-title">Figma</div>
+                        <div class="resource-item-desc">Collaborative design tool for creating UI/UX with real-time teamwork and dev handoff capabilities.</div>
+                        <span class="badge">Design</span>
+                    </div>
+                    <div class="resource-item">
+                        <div class="resource-item-title">Notion</div>
+                        <div class="resource-item-desc">All-in-one workspace for documentation, task management, and knowledge sharing across teams.</div>
+                        <span class="badge">Organization</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const resourcesGrid = document.getElementById('resourcesGrid');
+        const filterTags = document.querySelectorAll('.filter-tag');
+        const categoryCards = document.querySelectorAll('.category-card');
+        const resourceItems = document.querySelectorAll('.resource-item');
+
+        let activeFilter = 'all';
+
+        // Search across all resources
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            
+            resourceItems.forEach(item => {
+                const title = item.querySelector('.resource-item-title').textContent.toLowerCase();
+                const desc = item.querySelector('.resource-item-desc').textContent.toLowerCase();
+                const badge = item.querySelector('.badge').textContent.toLowerCase();
+                
+                const matches = title.includes(query) || desc.includes(query) || badge.includes(query);
+                item.style.display = matches ? 'block' : 'none';
+            });
+
+            // Hide category cards if all items are hidden
+            categoryCards.forEach(card => {
+                const visibleItems = Array.from(card.querySelectorAll('.resource-item'))
+                    .filter(item => item.style.display !== 'none').length;
+                card.style.display = visibleItems > 0 ? 'block' : 'none';
+            });
+        });
+
+        // Filter tags
+        filterTags.forEach(tag => {
+            tag.addEventListener('click', () => {
+                // Update active state
+                filterTags.forEach(t => t.classList.remove('active'));
+                tag.classList.add('active');
+                activeFilter = tag.getAttribute('data-filter');
+
+                // Reset search
+                searchInput.value = '';
+
+                // Filter categories
+                if (activeFilter === 'all') {
+                    categoryCards.forEach(card => card.style.display = 'block');
+                } else {
+                    categoryCards.forEach(card => {
+                        const category = card.getAttribute('data-category');
+                        card.style.display = category === activeFilter ? 'block' : 'none';
+                    });
+                }
+            });
+        });
+
+        // Add subtle hover effect to resource items
+        resourceItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const title = item.querySelector('.resource-item-title').textContent;
+                console.log('Selected:', title);
+            });
+        });
+    </script>
+</body>
+</html>
